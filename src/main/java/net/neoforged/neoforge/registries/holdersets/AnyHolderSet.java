@@ -26,6 +26,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 /**
  * <p>Holderset that represents all elements of a registry. Json format:</p>
@@ -120,7 +121,7 @@ public record AnyHolderSet<T>(ResourceKey<? extends Registry<T>> registryKey, Ho
             return new StreamCodec<RegistryFriendlyByteBuf, AnyHolderSet<T>>() {
                 @Override
                 public AnyHolderSet<T> decode(RegistryFriendlyByteBuf buf) {
-                    return new AnyHolderSet<>(registryKey, buf.registryAccess().lookupOrThrow(registryKey));
+                    return new AnyHolderSet<>(registryKey, NeoForgeStreamCodecs.retrieveRegistryLookup(buf, registryKey));
                 }
 
                 @Override

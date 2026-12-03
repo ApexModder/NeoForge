@@ -6,7 +6,9 @@
 package net.neoforged.neoforge.network.codec;
 
 import java.util.function.Supplier;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -129,5 +131,13 @@ public final class NeoForgeStreamCodecs {
             @Override
             public void encode(B buf, V value) {}
         };
+    }
+
+    public static <T> HolderLookup.RegistryLookup<T> retrieveRegistryLookup(RegistryFriendlyByteBuf buf, ResourceKey<? extends Registry<T>> registryKey) {
+        if(buf.registries() instanceof RegistryAccess access) {
+            return access.lookupOrThrow(registryKey);
+        }
+
+        throw new IllegalStateException("No registry access");
     }
 }

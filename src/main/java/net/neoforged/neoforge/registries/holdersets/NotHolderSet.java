@@ -28,6 +28,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -177,7 +178,7 @@ public class NotHolderSet<T> implements ICustomHolderSet<T> {
 
                 @Override
                 public NotHolderSet<T> decode(RegistryFriendlyByteBuf buf) {
-                    return new NotHolderSet<>(buf.registryAccess().lookupOrThrow(registryKey), holderSetCodec.decode(buf));
+                    return new NotHolderSet<>(NeoForgeStreamCodecs.retrieveRegistryLookup(buf, registryKey), holderSetCodec.decode(buf));
                 }
 
                 @Override

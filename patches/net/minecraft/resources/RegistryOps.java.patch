@@ -13,3 +13,23 @@
      public <U> RegistryOps<U> withParent(DynamicOps<U> parent) {
          return (RegistryOps<U>)(parent == this.delegate ? this : new RegistryOps<>(parent, this.getterProvider));
      }
+@@ -83,5 +_,19 @@
+                 .map(DataResult::success)
+                 .orElseGet(() -> DataResult.error(() -> "Can't find value: " + key))
+         );
++    }
++
++    public static <T> com.mojang.serialization.MapCodec<net.minecraft.core.HolderLookup.RegistryLookup<T>> retrieveRegistryLookup(ResourceKey<? extends Registry<T>> registryKey) {
++        return ExtraCodecs.retrieveContext(ops -> {
++            if(!(ops instanceof RegistryOps<?> registryOps)) {
++                return DataResult.error(() -> "Not a registry ops");
++            }
++
++            if(!(registryOps.getterProvider instanceof net.minecraft.core.RegistryAccess access)) {
++                return DataResult.error(() -> "Not a registry access");
++            }
++
++            return DataResult.success(access.lookupOrThrow(registryKey));
++        });
+     }
+ }
